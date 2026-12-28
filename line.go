@@ -104,10 +104,14 @@ func indent(s string) int {
 	var i int
 
 	for _, b := range s {
-		if b != unicodeSpace {
-			break
+		switch b {
+		case unicodeSpace:
+			i++
+		case '\t':
+			i += 2
+		default:
+			return i / 2
 		}
-		i++
 	}
 
 	return i / 2

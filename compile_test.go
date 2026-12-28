@@ -144,3 +144,17 @@ func TestPath(t *testing.T) {
 		return
 	}
 }
+
+func TestCompileTabIndentation(t *testing.T) {
+	const input = "body\n\tcolor: red\n\ta\n\t\tcolor: blue\n"
+	var tabs, spaces strings.Builder
+	if _, err := Compile(&tabs, strings.NewReader(input)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Compile(&spaces, strings.NewReader(strings.Replace(input, "\t", "  ", -1))); err != nil {
+		t.Fatal(err)
+	}
+	if tabs.String() != spaces.String() {
+		t.Errorf("tab indentation generated %q, want %q", tabs.String(), spaces.String())
+	}
+}
